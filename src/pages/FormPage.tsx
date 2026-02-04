@@ -12,7 +12,8 @@ export default function FormPage() {
     name: '',
     category: 'Equipment',
     quantity: 0,
-    location: '',
+    location: 'Lab A',
+    material: 'Glass',
     image: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=500',
     lastUpdated: new Date().toISOString().split('T')[0]
   };
@@ -50,7 +51,7 @@ export default function FormPage() {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
-              <select 
+              <select
                 className="w-full p-2 border rounded-lg"
                 value={formData.category}
                 onChange={(e) => setFormData({...formData, category: e.target.value})}
@@ -62,8 +63,8 @@ export default function FormPage() {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
-              <input 
-                type="number" 
+              <input
+                type="number"
                 className="w-full p-2 border rounded-lg"
                 value={formData.quantity}
                 onChange={(e) => setFormData({...formData, quantity: Number(e.target.value)})}
@@ -71,14 +72,33 @@ export default function FormPage() {
             </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Location</label>
-            <input 
-              type="text" 
-              className="w-full p-2 border rounded-lg"
-              value={formData.location}
-              onChange={(e) => setFormData({...formData, location: e.target.value})}
-            />
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Location</label>
+              <select
+                className="w-full p-2 border rounded-lg"
+                value={formData.location}
+                onChange={(e) => setFormData({...formData, location: e.target.value})}
+              >
+                <option>Lab A</option>
+                <option>Lab B</option>
+                <option>Lab C</option>
+                <option>Storage Room</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Material</label>
+              <select
+                className="w-full p-2 border rounded-lg"
+                value={formData.material}
+                onChange={(e) => setFormData({...formData, material: e.target.value})}
+              >
+                <option>Glass</option>
+                <option>Plastic</option>
+                <option>Metal</option>
+                <option>Ceramic</option>
+              </select>
+            </div>
           </div>
 
           <button type="submit" className="w-full bg-emerald-600 text-white py-3 rounded-lg font-bold hover:bg-emerald-700 transition">

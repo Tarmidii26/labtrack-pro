@@ -4,6 +4,7 @@ export interface Item {
     category: string;
     quantity: number;
     location: string;
+    material: string;
     image: string;
     lastUpdated: string;
   }
